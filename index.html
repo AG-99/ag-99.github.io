@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arda Güçlü</title>
+<meta name="claude:search" content="Personal research website of Arda Güçlü, a PhD candidate working on linear bandits and sequential decision-making. Visitors watch a live bandit simulation on a disc, read plain-language paper summaries with interactive figures, see a video of a steered walking robot, and copy BibTeX. Bold cobalt and coral academic homepage, portfolio and publication list.">
+<meta name="description" content="Arda Güçlü, PhD candidate in Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. Research on linear bandits, statistical inference and learning in games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3bd1'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff'/%3E%3Ccircle cx='22' cy='10.500' r='4' fill='%23ff6242'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1020);--ink:light-dark(#14142b,#eeeefb);--soft:light-dark(#55556e,#aeb0cc);--line:light-dark(#d9d9e6,#33355a);--blue:light-dark(#1d3bd1,#93a5ff);--hot:light-dark(#d93a1a,#ff8468);--field:light-dark(#1d3bd1,#1a2c93);--tint:light-dark(#ffe4dc,#2b1c33);--coral:#ff6242}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,button,.meta,.links,label,input,figcaption,svg text,.when{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:clamp(21px,2.4vw,26px);font-weight:700}
+p{margin:0;max-width:66ch;text-wrap:pretty}a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+canvas,svg{display:block;width:100%}
+/* hero */
+@media(min-width:821px){.top:not(.cmpr){align-items:end}.top .role{margin-top:0}}
+.hero{background:var(--field);color:#fff;padding-top:14px}.hero a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px;font-weight:500}nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.cmpr{border-top:1px solid #ffffff59;padding-top:clamp(28px,4vw,48px)}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(16px,3vw,36px)}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;margin-top:18px}.role{margin-top:18px;color:#dfe4ff}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:500;margin-top:14px}.links>*{min-height:44px;display:inline-flex;align-items:center}
+.links button{background:none;border:0;padding:0;color:var(--blue);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#disc{max-width:540px;margin:auto;aspect-ratio:1}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin-top:20px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:22px;border:1.500px solid #ffffff8c;background:none;color:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#fff;color:#1d3bd1;border-color:#fff}
+.hero h2{font-size:clamp(25px,2.600vw,32px)}.setup{font-size:16px;line-height:1.5;margin:12px 0 4px;color:#dfe4ff}
+#read{text-align:center;margin:auto;font:700 15px/1.4 "Schibsted Grotesk",system-ui,sans-serif}
+.key{list-style:none;margin:10px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font:500 14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}.key li{display:flex;gap:8px;align-items:center}
+.key .k4{width:14px;height:14px;border-radius:50%;background:#14142b;border:2px solid #fff}
+.key i{flex:none;width:22px;height:12px}.k1{background:repeating-linear-gradient(90deg,var(--coral) 0 4px,#0000 4px 7px)}.key .k2,.key .k3{background:#fff;height:16px;border-radius:3px;display:grid;align-items:center;padding:0 3px}.k2::before,.k3::before{content:"";border-top:4px solid #1d3bd1}.k3::before{border-top:3px dashed #14142b}
+figure{margin:0}figcaption{font-size:14px;line-height:1.45;color:var(--soft);margin-top:12px}
+.ctl button.alg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 44px;gap:12px;align-items:center;width:100%;text-align:left;border-radius:10px;border-color:transparent;padding:0 12px}
+.alg i{height:14px;background:#ffffff80;border-radius:0 3px 3px 0}.alg[aria-pressed=true] i{background:var(--coral)}.alg b{text-align:right}
+.ctl p{width:100%;font:500 14px/1.4 "Schibsted Grotesk",system-ui,sans-serif;max-width:none;padding:0 12px;color:#dfe4ff}
+/* papers */
+article .pop{font:800 clamp(27px,3.200vw,36px)/1.12 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em;background:var(--tint);color:var(--hot);padding:22px 24px;margin:18px 0;text-wrap:balance}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center;margin:18px 0 6px;font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.35}
+.big strong{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:800;color:var(--hot);letter-spacing:-.04em}.big b{font-size:18px}.big small{font-size:14px;color:var(--soft);display:block}
+.cmp{display:grid;gap:4px;margin:10px 0 8px}.cmp i{font-style:normal;font-size:14px;font-weight:500;padding:5px 8px;background:var(--line);white-space:nowrap}.cmp i+i{background:var(--hot);color:var(--bg)}
+@media(max-width:480px){.big{grid-template-columns:minmax(0,1fr)}}
+.intro{margin-top:16px;font-size:19px}
+article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,4.500vw,56px) 0;border-bottom:1px solid var(--line)}
+article:last-child{border:0;padding-bottom:0}
+.meta{font-size:15px;color:var(--soft);margin:10px 0 16px;line-height:1.45}article p+p{margin-top:12px}
+svg text{fill:var(--soft);font-size:14px}svg .b{fill:var(--ink);font-weight:700}
+.rule{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:15px}
+.rule input{width:84px;min-height:44px;font-size:16px;padding:0 10px;border:1.500px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rule button{min-height:44px;min-width:48px;padding:0 12px;border-radius:8px;border:1.500px solid var(--line);background:none;color:var(--ink);font-size:15px;cursor:pointer}
+#ca{image-rendering:pixelated;aspect-ratio:201/120;background:var(--bg)}
+/* why */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,72px);align-items:center;margin-top:20px}.duo p+p{margin-top:12px}.gap{margin-top:clamp(40px,5vw,64px)}.gap+p{margin-top:14px}
+.warm .pop{font:800 clamp(27px,3.200vw,36px)/1.12 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em;background:var(--field);color:#fff;padding:22px 24px;margin-top:20px;text-wrap:balance}
+.lite button,.lite p{color:var(--ink)}.ctl.lite p{color:var(--soft)}.lite .alg i{background:color-mix(in srgb,var(--ink) 35%,transparent)}.ctl.lite button{border-color:color-mix(in srgb,var(--ink) 45%,transparent)}.ctl.lite button.alg{border-color:transparent;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 64px}.ctl.lite button[aria-pressed=true]{background:var(--field);color:#fff}.lite .alg[aria-pressed=true] i{background:var(--coral)}
+#sread{text-align:center;margin:8px auto 0;font:700 15px/1.4 "Schibsted Grotesk",system-ui,sans-serif}.warm .key .k2,.warm .key .k3{background:none}.warm .key .k2::before{border-color:var(--blue)}.warm .key .k3::before{border-color:var(--ink)}
+dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:7px 14px;margin:18px 0 0;font-size:16px;line-height:1.45}dt{font:700 15px/1.55 "Schibsted Grotesk",system-ui,sans-serif}dd{margin:0}
+.flow{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;font:500 14px/1.35 "Schibsted Grotesk",system-ui,sans-serif}.flow li{position:relative;background:var(--bg);padding:16px 14px}.flow b{display:block;font-size:17px;margin-bottom:4px}.flow .on{background:var(--field);color:#fff}
+.flow li+li::before{content:"→";position:absolute;left:-23px;top:50%;translate:0 -50%;font-size:18px;color:var(--ink)}.src{font-size:14px;line-height:1.5;color:var(--soft);margin-top:24px;max-width:90ch}
+@media(max-width:820px){.duo,.flow{grid-template-columns:minmax(0,1fr)}.flow li+li::before{content:"↓";left:16px;top:-14px}}
+/* robots */
+.robot{background:var(--field);color:#fff}.say{font:800 clamp(27px,3.800vw,44px)/1.1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em;color:#5dff83;margin:14px 0 28px;max-width:24ch;text-wrap:balance}
+.show{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);align-items:center;margin-bottom:28px}.show p+p{margin-top:12px}.show strong{font:800 1.25em "Schibsted Grotesk",system-ui,sans-serif;color:#5dff83}
+video{display:block;width:100%;height:auto;background:#1f4163}.robot figcaption{color:#dfe4ff}.robot svg text{fill:#dfe4ff}
+/* lower */
+.warm{background:var(--tint)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 32px;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.rows{margin-top:28px}.when{font-size:15px;font-weight:500;padding-top:4px}.row h3{font-size:20px}.row p{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}.two h3{margin:20px 0 6px;font-size:20px}
+footer{background:var(--field);color:#fff}footer a{color:#fff}footer p{margin-top:14px}.mail{font:700 clamp(20px,4vw,34px)/1.2 "Schibsted Grotesk",system-ui,sans-serif;overflow-wrap:anywhere}
+@media(max-width:820px){.top,article,.two,.show{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}#disc{max-width:440px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero band"><div class="in">
+<nav aria-label="Sections"><a href="#papers">Papers</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+<div class="top"><div>
+<h1>Arda Güçlü</h1>
+<p class="lead">I study how an algorithm should explore when making sequential decisions, where every experiment has a cost, and how the geometry of information and cost limits how well any algorithm can do.</p>
+</div><div><p class="role">I am a PhD candidate in Electrical and Computer Engineering at the University of Illinois Urbana-Champaign and the Coordinated Science Laboratory, advised by Subhonmesh Bose and Tamer Başar. I expect to graduate in August 2027.</p>
+<div class="links"><a href="mailto:aguclu2@illinois.edu">aguclu2@illinois.edu</a><a href="#papers">Read the papers</a></div>
+</div>
+</div>
+<section class="top cmpr" id="compare"><div><h2>Comparing <span style="white-space:nowrap">state-of-the-art</span> linear bandit algorithms</h2>
+<p class="setup">Actions are the points of the unit circle in two dimensions. Each run draws a new unknown parameter θ* uniformly at random from that circle. An algorithm then plays 3,000 rounds: it picks an action a, sees the reward ⟨a, θ*⟩ plus Gaussian noise, and updates its estimate of θ*.</p>
+<div class="ctl" id="algs"></div></div>
+<figure><canvas id="disc" role="img" aria-label="Live simulation of a linear bandit on a disc. Bars around the rim show how often each action was played; dashed and solid lines show the best action and the current estimate."></canvas>
+<p id="read"></p>
+<ul class="key"><li><i class="k1"></i>How often each action is played</li><li><i class="k2"></i>Current estimate of θ*</li><li><i class="k3"></i>Best action, θ*</li><li><i class="k4"></i>Action this round</li></ul></figure></section></div></header>
+
+<main>
+<section class="band warm" id="why"><div class="in">
+<h2>Why linear bandits?</h2>
+<div class="duo"><div><p>A store picks a price and sees only what sells at that price. It never finds out what another price would have earned. Learning takes experiments, and every bad price costs real money.</p>
+<p>A linear model makes this manageable. If demand falls along a line, each sale helps locate the whole line, including at prices the store has never tried.</p>
+<p class="pop">Every sale at one price teaches you about all the others.</p></div>
+<figure><svg id="demand" role="img" aria-label="Scatter of weekly orange juice sales against price, falling as price rises, with a fitted line"></svg>
+<figcaption>Real sales of a 64 oz carton of premium orange juice in 83 Chicago-area supermarkets. Each dot is one week in the early 1990s, averaged over stores. The line is fitted to 9,649 store-weeks.</figcaption></figure></div>
+
+<h3 class="gap">Pricing orange juice, live</h3>
+<div class="duo"><div><p>We simulate a store whose demand follows the fitted line. In every round the algorithm sets a price, sees that round’s sales, updates its estimate of the line, and uses it to choose the next price.</p>
+<dl><dt>Horizon</dt><dd>T = 5,000 rounds, one price per round</dd>
+<dt>Action</dt><dd>Price p<sub>t</sub> between $2.00 and $3.60</dd>
+<dt>Unknown</dt><dd>Demand line: 1,020 − 280p cartons on average</dd>
+<dt>Noise</dt><dd>Gaussian, standard deviation 227 cartons, as in the data</dd>
+<dt>Reward</dt><dd>Profit: (p<sub>t</sub> − $2.10 unit cost) × cartons sold</dd>
+<dt>Linear form</dt><dd>Mean reward = ⟨a(p), θ⟩, with a(p) = (p − 2.10)·(1, −p) and unknown θ = (1,020, 280). One price, but two unknowns, so the actions trace a curve in two dimensions</dd>
+<dt>Regret</dt><dd>R(T) = Σ<sub>t</sub> [profit(p*) − profit(p<sub>t</sub>)], in expected dollars, where p* = $2.87 is the best price</dd></dl>
+<div class="ctl lite" id="shops"></div></div>
+<figure><svg id="shop" role="img" aria-label="Live pricing simulation: true and estimated profit per round against price, with bars showing how often each price was tried"></svg>
+<p id="sread"></p><ul class="key"><li><i class="k1"></i>How often each price is played</li><li><i class="k2"></i>Estimated profit</li><li><i class="k3"></i>True profit</li></ul></figure></div>
+
+<h3 class="gap">Where neural networks come in</h3>
+<p>Real decisions depend on more than a price: the product, the customer, the season. In practice, a neural network often sits in front of the bandit and turns that raw data into useful features. A linear bandit then explores on top of them, an approach known as <a href="https://arxiv.org/abs/1802.09127">neural-linear</a>. The example above skips this step to keep the bandit itself visible.</p>
+<ol class="flow"><li><b>Raw data</b>Product, customer, season</li><li><b>Neural network</b>Extracts features</li><li class="on"><b>Linear bandit</b>Decides what to try next</li><li><b>Decision</b>Set a price</li><li><b>Reward</b>Profit, fed back to learn from</li></ol>
+<p class="src">Data: Dominick’s Finer Foods, James M. Kilts Center for Marketing, University of Chicago Booth School of Business, from the <a href="https://cran.r-project.org/package=bayesm">bayesm</a> package (<a href="https://doi.org/10.1287/mksc.16.4.315">Montgomery, 1997</a>). Prices include promotions, and the straight line is a simplification of real demand. Linear Thompson sampling was tuned by grid search; UCB uses the confidence radius of Abbasi-Yadkori et al.</p>
+</div></section>
+
+<section class="band" id="papers"><div class="in">
+<h2>Papers</h2>
+<p class="intro">A linear bandit repeatedly picks an action, sees a noisy reward, and must learn which direction pays best while losing as little as possible along the way. That loss is called regret. Most of my work asks how learning and regret constrain each other.</p>
+
+<article><div>
+<h3>A unified optimism-agnostic framework for linear bandits over spherical action sets</h3>
+<p class="meta">Arda Güçlü, Subhonmesh Bose and John R. Birge. 2026, under review.</p>
+<p>Upper confidence bound (UCB) methods and Thompson sampling explore in very different ways. We show that on spherical action sets, both can be understood through the same pipeline. It needs two things: good inference, measured by the smallest eigenvalue of the design matrix, and enough exploitation of what has already been learned. Both algorithms have both properties, and on these action sets that alone gives O(√T log T) regret with high probability.</p>
+<p class="pop">Optimism is not needed for UCB and Thompson sampling.</p>
+<p>The analysis also suggests a UCB variant whose confidence radius stays fixed instead of growing with the horizon.</p>
+<div class="big"><strong>60%</strong><div><b>lower average regret, from changing only the radius</b><span class="cmp"><i style="width:100%">UCB, horizon-dependent radius</i><i style="width:40%">Fixed radius</i></span><small>Approximate mean cumulative regret in 10 dimensions over 100,000 rounds.</small></div></div>
+<div class="links"><a href="https://arxiv.org/abs/2609.32149">arXiv 2609.32149</a><a href="https://arxiv.org/pdf/2609.32149">PDF</a><button data-bib="0">Copy BibTeX</button></div>
+</div><figure><svg id="exps" role="img" aria-label="Fitted growth exponents for three algorithms, all close to one half"></svg>
+<figcaption>How fast regret and information grow: an exponent of 0.5 means growth like √t. Information is the smallest eigenvalue of the design matrix. Fitted over the last 1% of 100,000 rounds.</figcaption></figure></article>
+
+<article><div>
+<h3>Tangential randomization in linear bandits (TRAiL): guaranteed inference and regret bounds</h3>
+<p class="meta">Arda Güçlü and Subhonmesh Bose. 2024, under review.</p>
+<p class="pop">A novel forced-exploration algorithm built from geometric principles.</p>
+<p>TRAiL explores by nudging its best guess sideways, along the surface of the action set, by an amount that shrinks over time. On curved action sets a sideways step costs little reward but teaches a lot, so the algorithm guarantees both good estimates and O(√T log T) regret with high probability.</p>
+<p>We also prove an Ω(√T) minimax lower bound on regret, and a trade-off between regret and information, again measured by the smallest eigenvalue of the design matrix. It holds for any algorithm:</p>
+<p class="pop">Very low regret in the long run is impossible without good inference.</p>
+<div class="links"><a href="https://arxiv.org/abs/2411.12154">arXiv 2411.12154</a><a href="https://arxiv.org/pdf/2411.12154">PDF</a><button data-bib="1">Copy BibTeX</button></div>
+</div><figure><svg viewBox="0 0 440 290" role="img" aria-label="Diagram: from the best guess on a curved boundary, step along the tangent, then project back to the action set">
+<path d="M0 290V182Q220 -22 440 182V290Z" fill="var(--field)"/>
+<path d="M40 80H410" stroke="var(--soft)" stroke-width="1.500" stroke-dasharray="5 6"/>
+<path d="M220 80H346" stroke="var(--hot)" stroke-width="5"/><path d="M346 80L333 107" stroke="var(--hot)" stroke-width="3" stroke-dasharray="4 4"/>
+<circle cx="220" cy="80" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="333" cy="109" r="10" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/>
+<text x="220" y="52" text-anchor="middle" class="b">Best guess so far</text><text x="358" y="64" text-anchor="middle">Random step</text>
+<text x="322" y="142" text-anchor="end" style="fill:#fff;font-weight:700">Action played</text><text x="220" y="235" text-anchor="middle" style="fill:#fff">Action set</text></svg>
+<figcaption>One round of TRAiL: step along the tangent, then project back onto the action set.</figcaption></figure></article>
+
+<article><div>
+<h3>Learning under bounded manipulation for quadratic incentive design</h3>
+<p class="meta">Arda Güçlü, Subhonmesh Bose and Tamer Başar. 2026, under review.</p>
+<p>A leader sets incentives while learning what a follower wants from the follower’s own behavior. The follower knows that the leader is learning and, more importantly, how she is learning. He can use this to mislead her, within a total manipulation budget C<sub>T</sub>.</p>
+<p>We show that the leader’s regret must grow at least like max{log T, min{C<sub>T</sub>, T}}, and give a simple averaging policy that achieves this rate without knowing the budget C<sub>T</sub>.</p>
+<p class="pop">There is a twist: a little manipulation by the follower can benefit the leader.</p>
+<div class="links"><a href="https://arxiv.org/abs/2611.26736">arXiv 2611.26736</a><a href="https://arxiv.org/pdf/2611.26736">PDF</a><button data-bib="2">Copy BibTeX</button></div>
+</div><figure><svg id="man" role="img" aria-label="Leader's average regret falls and then rises as the manipulation budget grows"></svg>
+<figcaption>Leader’s long-run average regret in the paper’s worked example (β = 3/2, σ<sub>v</sub> = 0.3), drawn from its closed-form expression. The vertical axis does not start at zero.</figcaption></figure></article>
+
+<article><div>
+<h3>Operator representation and class transitions in elementary cellular automata</h3>
+<p class="meta">M. Ibrahimi, A. Güçlü, N. Jahangirov, M. Yaman, O. Gülseren and S. Jahangirov. Complex Systems 31(4), 415–432, 2022.</p>
+<p>Elementary cellular automata are tiny rules that turn a row of black and white cells into the next row. We rewrite them with four operators (decay, stability, oscillation and growth) and arrange the 88 distinct rules in a periodic table that groups similar behavior.</p>
+<p>The original rules are strictly discrete. Adding one continuous tuning parameter opens up the space in between, where many rules move among periodic, chaotic and complex behavior.</p>
+<p class="pop">Complexity hides between the discrete steps.</p>
+<div class="links"><a href="https://doi.org/10.25088/ComplexSystems.31.4.415">Journal</a><a href="https://arxiv.org/abs/2010.02073">arXiv 2010.02073</a><button data-bib="3">Copy BibTeX</button></div>
+</div><figure><div class="rule"><label for="rule">Rule</label><input id="rule" type="number" min="0" max="255" value="110" inputmode="numeric"><span id="pre" class="rule" style="margin:0"></span></div>
+<canvas id="ca" width="201" height="120" role="img" aria-label="Pattern produced by the chosen elementary cellular automaton rule"></canvas>
+<figcaption>Time runs downwards from a random first row. Try any rule from 0 to 255. These are the standard rules, without the tuning parameter.</figcaption></figure></article>
+</div></section>
+
+<section class="band robot" id="robots"><div class="in">
+<h2>Manipulating robots</h2>
+<p class="say">They just want to learn to walk. We want them at the green dot.</p>
+<div class="show"><video id="vid" src="robot.mp4" width="640" height="404" muted loop playsinline controls preload="auto" aria-label="Simulated four-legged robot walking across a checkered floor and ending at a green marker"></video>
+<div><p>This takes the manipulation question from my work on learning and incentives to robotics. A simulated quadruped learns to walk while a second agent adds small, budgeted biases to its velocity readings to steer it somewhere else.</p>
+<p>In this preliminary result, the robot was trained only to walk forward. By biasing what it senses, we steered it to within <strong>0.14 m</strong> of a target 9.4 m away, in a 10-second simulation.</p>
+<p>Built with PyTorch and MuJoCo, with PPO written from scratch. 2026 to present.</p></div></div>
+<figure><svg id="path" role="img" aria-label="Top-down path of the robot, drifting left of straight ahead and ending at the target"></svg>
+<figcaption>The same run seen from above, in step with the video.</figcaption></figure>
+</div></section>
+
+<section class="band warm" id="projects"><div class="in"><h2>Projects and industry work</h2><div class="rows">
+<div class="row"><div class="when">Summer 2023</div><div><h3>S&amp;C Electric Company, Chicago</h3><p>As an optimization and reinforcement learning intern, I built a Python simulator for sensor networks in power distribution, and a decentralized method that lets agents detect channel failures and relearn delays without coordinating. I demonstrated it on a 6-agent network.</p></div></div>
+<div class="row"><div class="when">2022</div><div><h3>Dynamic pricing in electricity markets</h3><p>For my PhD qualifying examination I studied multi-agent pricing as learning in potential games, and contextual bandits for demand response.</p></div></div>
+<div class="row"><div class="when">2021</div><div><h3>UAV navigation from noisy sensors</h3><p>An LSTM model for denoising inertial sensors and estimating trajectories, with over 25% lower error than the initial Kalman filter baseline.</p></div></div>
+<div class="row"><div class="when">2018 to 2021</div><div><h3>Physiological time series</h3><p>GAN-based models for filling in missing data, with 15% lower interpolation error than Gaussian process baselines, and LSTMs for blood glucose prediction.</p></div></div>
+</div></div></section>
+
+<section class="band" id="background"><div class="in"><h2>Background</h2><div class="two">
+<div><h3>Education</h3><p><strong>University of Illinois Urbana-Champaign</strong><br>PhD in Electrical and Computer Engineering, 2021 to 2027 (expected)</p><p style="margin-top:14px"><strong>Bilkent University</strong><br>BSc in Electrical and Electronics Engineering, 2017 to 2021, with an exchange at the National University of Singapore in 2020</p></div>
+<div><h3>Teaching</h3><p>Teaching assistant at Illinois, 2022 to 2023 and 2026.</p><p style="margin-top:14px"><strong>Introduction to Optimization</strong> (ECE 490)<br><strong>Data Science and Engineering</strong> (ECE 365)</p></div>
+<div><h3>Honors</h3><p>A.R. “Buck” Knight Fellowship, University of Illinois<br>Full Merit Scholarship, Bilkent University<br>TÜBİTAK Undergraduate Research Grant</p></div>
+<div><h3>Methods and tools</h3><p>Bandits, online and reinforcement learning, statistical inference, optimization, game theory, information theory and stochastic control. Python, PyTorch, MATLAB, C++, MuJoCo, Gurobi and CPLEX.</p></div>
+</div></div></section>
+</main>
+<footer class="band" id="contact"><div class="in"><h2>Contact</h2><p>I am happy to hear from people working on bandits, learning in games, or sequential decisions in real systems.</p><p><a class="mail" href="mailto:aguclu2@illinois.edu">aguclu2@illinois.edu</a></p><p>Coordinated Science Laboratory, Urbana, Illinois</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+
+/* ---- Linear bandit on the unit disc ---- */
+const T=3000,BINS=120,SD=.3;
+const names={trail:'TRAiL (developed by me)',ts:'Linear Thompson sampling',ucb:'UCB, original radius',wide:'Linear Thompson sampling, UCB radius'};
+// TRAiL: step size and regularization from a grid search. ts: Gaussian posterior, prior N(0, I), known noise.
+// ucb: Abbasi-Yadkori et al. confidence radius, RHO = SD*sqrt(n*log((1+T)*4T)) + 1 with n = 2, lambda = 1.
+// wide: Thompson sampling with its noise scaled by the same radius. avg = mean total regret over 3,000 to 6,000 runs.
+const RHO=SD*Math.sqrt(2*Math.log((1+T)*4*T))+1,LAM={trail:.01,ts:SD*SD,ucb:1,wide:1};
+const avg={trail:21.7,ts:21.8,ucb:61.4,wide:117.8};
+let alg='trail',s,raf=0,slow=0;
+const reset=()=>{const l=LAM[alg];s={t:0,best:Math.random()*2*Math.PI,off:Math.random()*2*Math.PI,v:[l,0,l],b:[0,0],h:Array(BINS).fill(0),reg:0,est:0,act:0}};
+const step=()=>{
+  s.t++;
+  const [p,q,r]=s.v,d=p*r-q*q,ip=r/d,iq=-q/d,ir=p/d; // inverse design matrix
+  const x=ip*s.b[0]+iq*s.b[1],y=iq*s.b[0]+ir*s.b[1];
+  s.est=s.t>1?Math.atan2(y,x):Math.random()*2*Math.PI;
+  let a=s.est;
+  if(alg==='trail')a+=Math.atan(gauss()*Math.sqrt(.2/Math.sqrt(s.t))); // tangent step, projected back
+  else if(alg==='ts'||alg==='wide'){const K=alg==='ts'?SD:RHO;const l=Math.sqrt(ip),m=iq/l,n=Math.sqrt(Math.max(ir-m*m,0)),g=gauss(),k=gauss();a=Math.atan2(y+K*(m*g+n*k),x+K*l*g)}
+  else{let top=-1e9;for(let i=0;i<360;i++){const w=i*Math.PI/180+s.off,c=Math.cos(w),e=Math.sin(w),u=c*x+e*y+RHO*Math.sqrt(c*c*ip+2*c*e*iq+e*e*ir);if(u>top){top=u;a=w}}}
+  const c=Math.cos(a),e=Math.sin(a),mean=Math.cos(a-s.best),rew=mean+SD*gauss();
+  s.v=[p+c*c,q+c*e,r+e*e];s.b=[s.b[0]+rew*c,s.b[1]+rew*e];
+  s.reg+=1-mean;s.act=a;s.h[((Math.floor(a/(2*Math.PI)*BINS)%BINS)+BINS)%BINS]++;
+};
+const draw=()=>{
+  const cv=$('disc'),w=cv.clientWidth,dp=Math.min(devicePixelRatio||1,2),g=cv.getContext('2d');
+  if(!w)return;
+  if(cv.width!==Math.round(w*dp)){cv.width=cv.height=Math.round(w*dp)}
+  g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,w);
+  const o=w/2,R=w*.32,at=(a,r)=>[o+r*Math.cos(a),o-r*Math.sin(a)];
+  const max=Math.max(...s.h,1);
+  s.h.forEach((n,i)=>{if(!n)return;const a=(i+.5)/BINS*2*Math.PI,l=4+(w*.135)*Math.sqrt(n/max);
+    g.beginPath();g.moveTo(...at(a,R+3));g.lineTo(...at(a,R+3+l));g.lineWidth=2*Math.PI*R/BINS*.72;g.strokeStyle='#ff6242';g.stroke()});
+  g.beginPath();g.arc(o,o,R,0,7);g.fillStyle='#fff';g.fill();
+  
+  g.setLineDash([7,6]);g.lineWidth=3;g.strokeStyle='#14142b';g.beginPath();g.moveTo(o,o);g.lineTo(...at(s.best,R));g.stroke();g.setLineDash([]);
+  g.lineWidth=5;g.lineCap='round';g.strokeStyle='#1d3bd1';g.beginPath();g.moveTo(o,o);g.lineTo(...at(s.est,R*.94));g.stroke();g.lineCap='butt';
+  g.beginPath();g.arc(o,o,6,0,7);g.fillStyle='#1d3bd1';g.fill();
+  g.beginPath();g.arc(...at(s.act,R),7,0,7);g.fillStyle='#14142b';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();
+  $('read').textContent=`Round ${s.t.toLocaleString('en-US')} of 3,000. Regret in this run: ${s.reg.toFixed(1)}.`;
+};
+const tick=()=>{const n=s.t<60?(++slow%5?0:1):Math.min(1+Math.floor(s.t/80),14);for(let i=0;i<n&&s.t<T;i++)step();draw();raf=s.t<T?requestAnimationFrame(tick):0};
+const run=()=>{cancelAnimationFrame(raf);reset();for(let i=0;i<(still?T:1);i++)step();draw();if(!still)raf=requestAnimationFrame(tick)};
+$('algs').innerHTML='<p>Average total regret over thousands of runs, lower is better. Choose an algorithm to watch it.</p>'+Object.entries(names).map(([k,n])=>`<button class="alg" id="alg-${k}" data-k="${k}" aria-pressed="${k===alg}"><span>${n}</span><i style="width:${avg[k]/avg.wide*100}%"></i><b>${avg[k].toFixed(1)}</b></button>`).join('')+'<button id="again">New run</button>';
+$('algs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){alg=b.dataset.k;for(const x of $('algs').querySelectorAll('[data-k]'))x.setAttribute('aria-pressed',x===b)}run()});
+
+/* ---- Fitted exponents (arXiv 2609.32149, Section on experiments) ---- */
+const rows=[['Thompson sampling',.5091,.4986],['UCB, fixed radius',.5162,.5030],['UCB, horizon-dependent radius',.5367,.5167]];
+const exps=()=>{const W=$('exps').clientWidth||400,x=v=>14+(v-.44)/.12*(W-28);
+  $('exps').setAttribute('viewBox',`0 0 ${W} 290`);
+  $('exps').innerHTML=`<line x1="${x(.5)}" x2="${x(.5)}" y1="26" y2="262" stroke="var(--ink)" stroke-width="1.500"/><text class="b" x="${x(.5)}" y="16" text-anchor="middle">0.5, the √t rate</text>`+
+  rows.map(([n,i,r],k)=>{const y=62+k*74;return `<text class="b" x="0" y="${y-10}" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">${n}</text><line x1="0" x2="${W}" y1="${y+14}" y2="${y+14}" stroke="var(--line)"/><circle cx="${x(i)}" cy="${y+14}" r="9" fill="var(--blue)"/><circle cx="${x(r)}" cy="${y+14}" r="9" fill="var(--hot)"/>`+
+  (k===2?`<text x="${W}" y="${y+42}" text-anchor="end" style="fill:var(--blue);font-weight:700">Information</text><text x="${x(r)+4}" y="${y+42}" text-anchor="end" style="fill:var(--hot);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:6px">Regret</text>`:'')}).join('')+
+  [.46,.48,.52,.54].map(v=>`<text x="${x(v)}" y="284" text-anchor="middle">${v}</text>`).join('')};
+
+/* ---- V(c) from arXiv 2611.26736, eq. 24 ---- */
+const V=c=>6421/43940-28/507*Math.sqrt(9*c/13)+441/338*c;
+const man=()=>{const W=$('man').clientWidth||400,M=.002,x=c=>8+c/M*(W-16),y=v=>34+(.14672-v)/.00102*196;
+  let d='';for(let i=0;i<=200;i++){const c=M*(i/200)**2;d+=(i?'L':'M')+x(c).toFixed(1)+' '+y(V(c)).toFixed(1)}
+  const lo=.00031;
+  $('man').setAttribute('viewBox',`0 0 ${W} 290`);
+  $('man').innerHTML=`<line x1="8" x2="${W-8}" y1="${y(V(0))}" y2="${y(V(0))}" stroke="var(--soft)" stroke-width="1.500" stroke-dasharray="5 6"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${x(lo)}" cy="${y(V(lo))}" r="9" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/><text class="b" x="${x(lo)+18}" y="${y(V(lo))+16}">Best for the leader</text>
+  <text x="8" y="${y(V(0))-12}">Regret with no manipulation</text><line x1="8" x2="${W-8}" y1="258" y2="258" stroke="var(--line)"/><text x="8" y="280">No budget</text><text x="${W-8}" y="280" text-anchor="end">Manipulation budget per round, 0.002</text>`};
+
+/* ---- Elementary cellular automata ---- */
+const first=Array.from({length:201},()=>Math.random()<.5?1:0);
+const ca=()=>{const n=Math.max(0,Math.min(255,parseInt($('rule').value,10)||0)),g=$('ca').getContext('2d');let r=first.slice();
+  g.clearRect(0,0,201,120);g.fillStyle=getComputedStyle($('rule')).color;
+  for(let y=0;y<120;y++){r.forEach((c,x)=>c&&g.fillRect(x,y,1,1));r=r.map((c,x)=>n>>(r[(x+200)%201]*4+c*2+r[(x+1)%201])&1)}};
+$('pre').innerHTML=[30,37,54,110,184].map(n=>`<button id="r${n}" data-n="${n}" aria-label="Rule ${n}">${n}</button>`).join('');
+$('pre').addEventListener('click',e=>{if(e.target.dataset.n){$('rule').value=e.target.dataset.n;ca()}});
+$('rule').addEventListener('input',ca);
+
+/* ---- Robot path: positions (m) shown in the video every 0.4 s ---- */
+const pos=[[0,0],[.25,.05],[.61,.22],[1.02,.37],[1.44,.56],[1.86,.64],[2.29,.59],[2.72,.52],[3.2,.47],[3.62,.42],[4.05,.3],[4.38,.34],[4.71,.48],[5.05,.5],[5.39,.53],[5.74,.6],[6.14,.57],[6.54,.51],[6.85,.5],[7.1,.71],[7.46,.94],[7.9,1.11],[8.28,1.18],[8.65,1.37],[8.99,1.58],[9.34,1.63]];
+const goal=[9.3,1.5],vid=$('vid');
+const path=()=>{const W=$('path').clientWidth||900,k=(W-44)/9.6,H=1.63*k+74,x=v=>16+v*k,y=v=>H-34-v*k;
+  const u=Math.min((vid.currentTime||0)/.4,pos.length-1),i=Math.min(Math.floor(u),pos.length-2),f=u-i,p=[0,1].map(d=>pos[i][d]+f*(pos[i+1][d]-pos[i][d]));
+  const line=a=>a.map((q,n)=>(n?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('');
+  $('path').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('path').innerHTML=`<line x1="${x(0)}" x2="${W-6}" y1="${y(0)}" y2="${y(0)}" stroke="#ffffff90" stroke-width="1.500" stroke-dasharray="6 6"/><text x="${W-6}" y="${y(0)+22}" text-anchor="end">Straight ahead</text><text x="0" y="${y(0)+22}">Start</text>
+  <path d="${line(pos)}" fill="none" stroke="#ffffff45" stroke-width="3"/><path d="${line([...pos.slice(0,i+1),p])}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${x(goal[0])}" cy="${y(goal[1])}" r="13" fill="#22e04c"/><text x="${x(goal[0])-24}" y="${y(goal[1])-14}" text-anchor="end" style="fill:#5dff83;font-weight:700">Where we want it</text>
+  <circle cx="${x(p[0])}" cy="${y(p[1])}" r="7" fill="#14142b" stroke="#fff" stroke-width="2.500"/>`};
+let vr=0;const follow=()=>{path();vr=vid.paused?0:requestAnimationFrame(follow)};
+vid.addEventListener('play',()=>{if(!vr)follow()});vid.addEventListener('seeked',path);
+if(!still){vid.muted=true;vid.play().catch(()=>{})}
+
+/* ---- Orange juice pricing ----
+Demand per store and week = 1020 - 280 * price, noise SD 227: least squares on 9,649 store-weeks (bayesm orangeJuice, brand 1).
+Unit cost 2.10 is the median cost implied by the data. Prices from $2.00 to $3.60; z = (price - 2.8) / 0.8.
+lints: exploration scale and regularization from a grid search (1,000 runs per setting, lowest mean plus SD of regret).
+ucb: Abbasi-Yadkori radius. avgReg = mean regret in dollars at T = 5,000 over fresh runs (10,000 for lints, 1,000 for ucb). */
+const weeks=[[3.51,114],[3.51,87],[3.54,121],[3.52,98],[3.53,83],[3.54,98],[3.55,94],[3.53,92],[3.54,109],[3.54,85],[3.54,98],[3.55,94],[3.24,125],[3.24,113],[3.25,122],[3.54,104],[3.17,173],[3.17,107],[3.25,95],[3.43,94],[3.43,90],[3.43,90],[3.55,137],[2.98,189],[2.98,163],[3.28,92],[3.28,96],[2.39,407],[2.39,183],[3.25,138],[2.59,242],[2.59,141],[3.28,89],[3.28,103],[2.49,328],[3.28,128],[3.28,105],[3.28,95],[3.27,88],[3.28,99],[3.24,88],[1.6,1280],[3.27,169],[1.99,660],[3.28,167],[1.99,776],[1.99,318],[3.28,95],[2.29,343],[3.28,90],[3.29,94],[1.99,811],[1.99,230],[3.3,91],[3.14,200],[1.99,655],[1.99,315],[2.04,168],[3.19,162],[2.19,386],[2.23,169],[3.31,86],[3.31,87],[3.32,93],[1.99,751],[3.24,116],[2.56,140],[3.27,94],[3.01,93],[2.96,101],[2.96,103],[2.96,101],[2.96,96],[2.97,126],[3.02,121],[1.99,869],[2.87,139],[3.03,95],[3.02,99],[2.9,128],[2.38,232],[2.36,236],[2.27,185],[2.34,140],[2.99,87],[2.99,97],[2.99,109],[1.99,511],[2.99,84],[1.98,876],[1.8,357],[1.79,601],[1.86,265],[2.9,199],[2.5,348],[2.53,205],[2.99,111],[2.83,141],[2.24,454],[2.99,122],[2.99,124],[2.99,101],[2.99,125],[2.49,1071],[2.38,377],[1.99,886],[2.98,110],[2.67,209],[2.98,120],[2.99,120],[2.99,88],[3,99],[2.91,127],[3.01,92],[2.77,207],[2.89,150],[2.49,370],[2.54,172],[3,117],[2.78,200],[2.97,99]];
+const demand=()=>{const W=$('demand').clientWidth||420,H=306,x=p=>46+(p-1.5)/2.2*(W-56),y=u=>H-44-u/1350*(H-64);
+  $('demand').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('demand').innerHTML=[0,500,1000].map(u=>`<line x1="46" x2="${W}" y1="${y(u)}" y2="${y(u)}" stroke="var(--ink)" stroke-opacity=".18"/><text x="38" y="${y(u)+5}" text-anchor="end">${u.toLocaleString('en-US')}</text>`).join('')+
+  [1.5,2,2.5,3,3.5].map(p=>`<text x="${x(p)}" y="${H-23}" text-anchor="middle">$${p.toFixed(2)}</text>`).join('')+
+  weeks.map(([p,u])=>`<circle cx="${x(p).toFixed(1)}" cy="${y(u).toFixed(1)}" r="4.500" fill="var(--hot)" fill-opacity=".6"/>`).join('')+
+  `<line x1="${x(1.55)}" y1="${y(1020-280*1.55)}" x2="${x(3.6)}" y2="${y(1020-280*3.6)}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><text x="46" y="14" class="b">Cartons sold per store and week</text><text x="${W}" y="${H-5}" text-anchor="end">Price per carton</text>`};
+const LO=2,HI=3.6,COST=2.1,PT=5000,PSD=227,PB=33,TA=(1020-280*2.8)/PSD,TB=-280*.8/PSD,SRHO=Math.sqrt(2*Math.log((1+2*PT)*4*PT))+1.5;
+const sprof=p=>(p-COST)*(1020-280*p),PSTAR=(1020/280+COST)/2;
+const shopNames={lints:'Linear Thompson sampling',ucb:'UCB, original radius'},avgReg={lints:14500,ucb:49900};
+let shopAlg='lints',m,sraf=0,seen=false;
+const bestPrice=(a,b)=>{const k=b/.8;if(k<0)return Math.min(HI,Math.max(LO,(COST+2.8-a/k)/2));return (HI-COST)*(a+b)>(LO-COST)*(a-b)?HI:LO};
+const sreset=()=>{const l=1;m={t:0,v:[l,0,l],b:[0,0],h:Array(PB).fill(0),lost:0,p:2.8}};
+const sstep=()=>{m.t++;const [P,Q,R]=m.v,d=P*R-Q*Q,i=R/d,j=-Q/d,k=P/d,x=i*m.b[0]+j*m.b[1],y=j*m.b[0]+k*m.b[1];let p;
+  if(shopAlg==='lints'){const l=Math.sqrt(i),n=j/l,o=Math.sqrt(Math.max(k-n*n,0)),g=gauss();p=bestPrice(x+.8*l*g,y+.8*(n*g+o*gauss()))}
+  else{let top=-1e9;for(let q=0;q<=160;q++){const z=q/80-1,pr=2.8+.8*z,u=(pr-COST)*(x+y*z)+Math.abs(pr-COST)*SRHO*Math.sqrt(i+2*j*z+k*z*z);if(u>top){top=u;p=pr}}}
+  const z=(p-2.8)/.8,dem=TA+TB*z+gauss();
+  m.v=[P+1,Q+z,R+z*z];m.b=[m.b[0]+dem,m.b[1]+dem*z];m.p=p;m.lost+=sprof(PSTAR)-sprof(p);m.h[Math.round((p-LO)/(HI-LO)*(PB-1))]++};
+const shop=()=>{const W=$('shop').clientWidth||420,H=336,x=p=>50+(p-LO)/(HI-LO)*(W-74),y=v=>30+(200-v)/250*(H-112),[P,Q,R]=m.v,d=P*R-Q*Q,a=(R*m.b[0]-Q*m.b[1])/d,b=(P*m.b[1]-Q*m.b[0])/d;
+  const curve=f=>Array.from({length:65},(_,i)=>{const p=LO+i*(HI-LO)/64;return (i?'L':'M')+x(p).toFixed(1)+' '+y(Math.max(-60,Math.min(225,f(p)))).toFixed(1)}).join(''),top=Math.max(...m.h,1),base=H-44;
+  $('shop').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('shop').innerHTML=[0,100,200].map(v=>`<line x1="44" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-opacity=".18"/><text x="38" y="${y(v)+5}" text-anchor="end">$${v}</text>`).join('')+
+  m.h.map((n,i)=>n?`<rect x="${(x(LO+i*(HI-LO)/(PB-1))-(W-74)/PB*.36).toFixed(1)}" width="${((W-74)/PB*.72).toFixed(1)}" y="${(base-3-90*Math.sqrt(n/top)).toFixed(1)}" height="${(3+90*Math.sqrt(n/top)).toFixed(1)}" fill="var(--coral)"/>`:'').join('')+
+  [2,2.4,2.8,3.2,3.6].map(p=>`<text x="${x(p)}" y="${H-24}" text-anchor="middle">$${p.toFixed(2)}</text>`).join('')+
+  `<path d="${curve(sprof)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 6"/><path d="${curve(p=>(p-COST)*PSD*(a+b*(p-2.8)/.8))}" fill="none" stroke="var(--blue)" stroke-width="4"/>
+  <circle cx="${x(PSTAR)}" cy="${y(sprof(PSTAR))}" r="6" fill="var(--ink)"/><text class="b" x="${x(PSTAR)}" y="${y(sprof(PSTAR))-12}" text-anchor="middle">Best price, $2.87</text>
+  <text x="0" y="14" class="b">Expected profit per round</text><text x="${W}" y="${H-5}" text-anchor="end">Price per carton</text>`;
+  $('sread').textContent=`Round ${m.t.toLocaleString('en-US')} of 5,000. Price: $${m.p.toFixed(2)}. Regret so far: $${Math.round(m.lost).toLocaleString('en-US')}.`};
+let ss=0;const stick=()=>{const n=m.t<40?(++ss%6?0:1):Math.min(1+Math.floor(m.t/80),16);for(let i=0;i<n&&m.t<PT;i++)sstep();shop();sraf=m.t<PT&&seen?requestAnimationFrame(stick):0};
+const srun=()=>{cancelAnimationFrame(sraf);sreset();for(let i=0;i<(still?PT:3);i++)sstep();shop();sraf=!still&&seen?requestAnimationFrame(stick):0};
+$('shops').innerHTML='<p>Average regret at T = 5,000, lower is better. Choose an algorithm to watch it.</p>'+Object.entries(shopNames).map(([k,n])=>`<button class="alg" id="shop-${k}" data-k="${k}" aria-pressed="${k===shopAlg}"><span>${n}</span><i style="width:${avgReg[k]/avgReg.ucb*100}%"></i><b>$${avgReg[k].toLocaleString('en-US')}</b></button>`).join('')+'<button id="shop-again">New run</button>';
+$('shops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){shopAlg=b.dataset.k;for(const q of $('shops').querySelectorAll('[data-k]'))q.setAttribute('aria-pressed',q===b)}srun()});
+srun();
+const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen&&!sraf&&!still&&m.t<PT)sraf=requestAnimationFrame(stick)});io.observe($('shop'));
+
+/* ---- BibTeX ---- */
+const bib=[
+`@article{guclu2026unified,
+  title={A Unified Optimism-Agnostic Framework for Linear Bandits over Spherical Action Sets},
+  author={G{\\"u}{\\c{c}}l{\\"u}, Arda and Bose, Subhonmesh and Birge, John R.},
+  journal={arXiv preprint arXiv:2609.32149},
+  year={2026}
+}`,
+`@article{guclu2024trail,
+  title={Tangential Randomization in Linear Bandits ({TRAiL}): Guaranteed Inference and Regret Bounds},
+  author={G{\\"u}{\\c{c}}l{\\"u}, Arda and Bose, Subhonmesh},
+  journal={arXiv preprint arXiv:2411.12154},
+  year={2024}
+}`,
+`@article{guclu2026manipulation,
+  title={Learning under Bounded Manipulation for Quadratic Incentive Design},
+  author={G{\\"u}{\\c{c}}l{\\"u}, Arda and Bose, Subhonmesh and Ba{\\c{s}}ar, Tamer},
+  journal={arXiv preprint arXiv:2611.26736},
+  year={2026}
+}`,
+`@article{ibrahimi2022operator,
+  title={Operator Representation and Class Transitions in Elementary Cellular Automata},
+  author={Ibrahimi, M. and G{\\"u}{\\c{c}}l{\\"u}, A. and Jahangirov, N. and Yaman, M. and G{\\"u}lseren, O. and Jahangirov, S.},
+  journal={Complex Systems},
+  volume={31},
+  number={4},
+  pages={415--432},
+  year={2022},
+  doi={10.25088/ComplexSystems.31.4.415}
+}`];
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bib]');if(!b)return;
+  try{await navigator.clipboard.writeText(bib[b.dataset.bib]);b.textContent='Copied'}catch{b.textContent='Copy failed'}
+  setTimeout(()=>b.textContent='Copy BibTeX',1800)});
+
+const all=()=>{draw();exps();man();path();demand();shop()};
+run();ca();all();
+const ro=new ResizeObserver(all);ro.observe(document.body);
+const mo=new MutationObserver(ca);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',ca);
+}
+</script></body></html>
